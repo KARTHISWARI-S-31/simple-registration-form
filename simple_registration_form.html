@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Registration Form</h2>
+    <form id="regForm" onsubmit="return validateForm()">
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter your password">
+
+        <label>Phone:</label>
+        <input type="text" id="phone" placeholder="Enter 10-digit number">
+
+        <label>Gender:</label>
+        <select id="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <div class="error" id="errorMsg"></div>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+    function validateForm() {
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let pass = document.getElementById("password").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let gender = document.getElementById("gender").value;
+        let errorMsg = document.getElementById("errorMsg");
+
+        // Simple validations
+        if (name === "" || email === "" || pass === "" || phone === "" || gender === "") {
+            errorMsg.textContent = "Please fill all fields!";
+            return false;
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+            errorMsg.textContent = "Phone number must be 10 digits!";
+            return false;
+        }
+
+        // Password strength check
+        if (pass.length < 6) {
+            errorMsg.textContent = "Password must be at least 6 characters!";
+            return false;
+        } else if (!/[A-Z]/.test(pass) || !/[0-9]/.test(pass)) {
+            errorMsg.textContent = "Password should include at least 1 uppercase letter and 1 number!";
+            return false;
+        }
+
+        alert("Registration Successful!");
+        return true;
+    }
+</script>
+
+</body>
+</html>
